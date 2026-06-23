@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manita Joshi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #111110; --ink-2: #3a3a38; --ink-3: #6b6a66; --ink-4: #b4b2a9;
+  --surface: #ffffff; --surface-2: #f8f7f5; --surface-3: #f1efe8;
+  --border: #e4e3db; --border-2: #d3d1c7;
+  --accent: #185fa5; --accent-light: #e6f1fb; --accent-mid: #378add;
+  --teal: #0f6e56; --teal-light: #e1f5ee; --teal-mid: #1d9e75;
+  --purple: #534ab7; --purple-light: #eeedfe;
+  --radius: 12px; --radius-sm: 8px; --radius-pill: 100px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--surface-2); color: var(--ink); line-height: 1.7; font-size: 15px; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(248,247,245,0.93);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-inner {
+  max-width: 800px; margin: 0 auto; padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between; height: 54px;
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 1.75rem; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--ink-3); transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+
+.container { max-width: 800px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+.hero { padding: 5rem 0 3.5rem; border-bottom: 0.5px solid var(--border); }
+.hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.hero-left { flex: 1; min-width: 260px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--teal); background: var(--teal-light);
+  padding: 4px 12px; border-radius: var(--radius-pill); margin-bottom: 1.25rem;
+}
+.hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal-mid); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.75)} }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+.hero-role { font-size: 16px; color: var(--ink-3); font-weight: 400; margin-bottom: 1.5rem; }
+.hero-role span { color: var(--ink-2); font-weight: 500; }
+.hero-tracks { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+.track-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 500; padding: 6px 14px;
+  border-radius: var(--radius-pill); border: 0.5px solid;
+}
+.track-fe { color: var(--accent); background: var(--accent-light); border-color: #b5d4f4; }
+.track-ds { color: var(--teal); background: var(--teal-light); border-color: #9fe1cb; }
+.track-pill svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 500; padding: 9px 18px;
+  border-radius: var(--radius-sm); border: 0.5px solid var(--border-2);
+  background: var(--surface); color: var(--ink); cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.btn:hover { background: var(--surface-3); border-color: var(--ink-4); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn-primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.section { padding: 3rem 0; border-bottom: 0.5px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-4); margin-bottom: 1.5rem; }
+
+.about-text { font-size: 15px; color: var(--ink-2); line-height: 1.85; max-width: 620px; }
+.about-text strong { font-weight: 500; color: var(--ink); }
+
+.skills-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media(max-width:560px){ .skills-two-col { grid-template-columns: 1fr; } }
+.skill-group-title {
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em;
+  margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;
+}
+.skill-group-title .dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot-fe { background: var(--accent-mid); }
+.dot-ds { background: var(--teal-mid); }
+.skill-group-title .lbl-fe { color: var(--accent); }
+.skill-group-title .lbl-ds { color: var(--teal); }
+.skills-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+.skill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; padding: 5px 12px; border-radius: var(--radius-pill);
+  border: 0.5px solid var(--border); background: var(--surface); color: var(--ink-2);
+  transition: border-color 0.15s, background 0.15s;
+}
+.skill:hover { border-color: var(--ink-4); background: var(--surface-3); }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.project-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem 1.5rem;
+  display: flex; flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.project-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
+.project-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; }
+.project-icon {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  background: var(--surface-3); border: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center; color: var(--ink-3); flex-shrink: 0;
+}
+.project-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.project-tag {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 3px 9px; border-radius: var(--radius-pill);
+}
+.tag-fe { color: var(--accent); background: var(--accent-light); }
+.tag-ds { color: var(--teal); background: var(--teal-light); }
+.project-name { font-size: 15px; font-weight: 500; margin-bottom: 5px; }
+.project-desc { font-size: 13px; color: var(--ink-3); line-height: 1.6; flex: 1; margin-bottom: 1.25rem; }
+.project-foot { display: flex; align-items: center; justify-content: space-between; }
+.lang-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--ink-3); background: var(--surface-3);
+  padding: 3px 9px; border-radius: var(--radius-pill); border: 0.5px solid var(--border);
+}
+.lang-dot { width: 6px; height: 6px; border-radius: 50%; }
+.d-orange { background: #DA5B0B; } .d-blue { background: #378add; }
+.d-purple { background: #7f77dd; } .d-teal { background: #1d9e75; }
+.d-green { background: #639922; } .d-pink { background: #d4537e; }
+.gh-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 500; color: var(--accent);
+  padding: 5px 12px; border-radius: var(--radius-pill);
+  border: 0.5px solid #b5d4f4; background: var(--accent-light);
+  transition: background 0.15s;
+}
+.gh-link:hover { background: #d0e8f9; }
+.gh-link svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.contact-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; background: var(--surface);
+  border: 0.5px solid var(--border); border-radius: var(--radius);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.contact-card:hover { border-color: var(--border-2); transform: translateY(-1px); }
+.contact-ico {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  background: var(--surface-3); border: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--ink-2);
+}
+.contact-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.contact-lbl { font-size: 11px; color: var(--ink-4); margin-bottom: 1px; }
+.contact-val { font-size: 13px; font-weight: 500; color: var(--ink); }
+
+footer { text-align: center; padding: 2.5rem 0 1rem; font-size: 12px; color: var(--ink-4); }
+
+.fade-in { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+@media(max-width:560px){
+  .hero h1 { font-size: 32px; }
+  .hero-top { flex-direction: column; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">MJ</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <section class="hero fade-in">
+    <div class="hero-badge">Fresh graduate · Open to opportunities · 2026</div>
+    <div class="hero-top">
+      <div class="hero-left">
+        <h1>Manita<br>Joshi</h1>
+        <p class="hero-role">Computer Engineering graduate from <span>Nepal</span></p>
+        <div class="hero-tracks">
+          <span class="track-pill track-fe">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Frontend Development
+          </span>
+          <span class="track-pill track-ds">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            Data Science &amp; NLP
+          </span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Manita0z" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://linkedin.com" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="mailto:manitajoshi110@gmail.com">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-in" id="about">
+    <p class="section-label">About</p>
+    <p class="about-text">
+      I recently completed my Bachelor's in <strong>Computer Engineering</strong> and I'm actively looking for opportunities to put that foundation to work. I have hands-on experience in both <strong>frontend development</strong> and <strong>data science</strong> — from building web interfaces to working with NLP and machine learning models. I'm comfortable using AI tools as part of my workflow, which helps me move faster and focus on problem-solving. I'm eager to join a team where I can contribute, keep learning, and grow as an engineer.
+    </p>
+  </section>
+
+  <section class="section fade-in" id="skills">
+    <p class="section-label">Skills</p>
+    <div class="skills-two-col">
+      <div>
+        <p class="skill-group-title"><span class="dot dot-fe"></span><span class="lbl-fe">Frontend</span></p>
+        <div class="skills-wrap">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">Responsive Design</span>
+        </div>
+      </div>
+      <div>
+        <p class="skill-group-title"><span class="dot dot-ds"></span><span class="lbl-ds">Data &amp; ML</span></p>
+        <div class="skills-wrap">
+          <span class="skill">Python</span>
+          <span class="skill">NLP</span>
+          <span class="skill">Machine Learning</span>
+          <span class="skill">Data Visualization</span>
+          <span class="skill">Jupyter Notebook</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-in" id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="project-tag tag-ds">Data Science</span>
+        </div>
+        <p class="project-name">Intent Classification</p>
+        <p class="project-desc">NLP project that classifies user intents from text input using machine learning. Involves text preprocessing, feature extraction, and model evaluation.</p>
+        <div class="project-foot">
+          <span class="lang-badge"><span class="lang-dot d-purple"></span>NLP · Python</span>
+          <a class="gh-link" href="https://github.com/Manita0z" target="_blank">
+            View <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <span class="project-tag tag-ds">Data Science</span>
+        </div>
+        <p class="project-name">Air Quality Analysis</p>
+        <p class="project-desc">Analysed and predicted air quality levels using machine learning models. Built as a minor project with Python and Jupyter Notebook, covering EDA, feature engineering, and prediction.</p>
+        <div class="project-foot">
+          <span class="lang-badge"><span class="lang-dot d-orange"></span>Python · Jupyter</span>
+          <a class="gh-link" href="https://github.com/Manita0z/MinorProject" target="_blank">
+            View <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4"/><path d="M12 17v4"/></svg>
+          </div>
+          <span class="project-tag tag-ds">Data Science</span>
+        </div>
+        <p class="project-name">IPPR</p>
+        <p class="project-desc">Explored image processing and pattern recognition using Python and computer vision libraries, focusing on feature detection and classification techniques.</p>
+        <div class="project-foot">
+          <span class="lang-badge"><span class="lang-dot d-blue"></span>Python · CV</span>
+          <a class="gh-link" href="https://github.com/Manita0z/ippr" target="_blank">
+            View <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <span class="project-tag tag-fe">Frontend</span>
+        </div>
+        <p class="project-name">Quiz App</p>
+        <p class="project-desc">An interactive quiz web application with a clean UI and smooth user experience, built with HTML, CSS, and JavaScript.</p>
+        <div class="project-foot">
+          <span class="lang-badge"><span class="lang-dot d-orange"></span>HTML · CSS · JS</span>
+          <a class="gh-link" href="https://github.com/Manita0z/projectquiz" target="_blank">
+            View <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          </div>
+          <span class="project-tag tag-fe">Frontend</span>
+        </div>
+        <p class="project-name">Calculator</p>
+        <p class="project-desc">A clean, functional web calculator with a minimal interface. Focuses on layout precision and JavaScript logic for arithmetic operations.</p>
+        <div class="project-foot">
+          <span class="lang-badge"><span class="lang-dot d-orange"></span>HTML · CSS · JS</span>
+          <a class="gh-link" href="https://github.com/Manita0z/Calculator" target="_blank">
+            View <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+          </div>
+          <span class="project-tag tag-fe">Frontend</span>
+        </div>
+        <p class="project-name">Quiz App (PHP)</p>
+        <p class="project-desc">A PHP-based quiz platform with server-side logic and dynamic question rendering — an early full-stack project combining backend logic with frontend structure.</p>
+        <div class="project-foot">
+          <span class="lang-badge"><span class="lang-dot d-blue"></span>PHP · HTML</span>
+          <a class="gh-link" href="https://github.com/Manita0z/quiz" target="_blank">
+            View <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section fade-in" id="contact">
+    <p class="section-label">Contact</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:manitajoshi110@gmail.com">
+        <div class="contact-ico">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <p class="contact-lbl">Email</p>
+          <p class="contact-val">manitajoshi110@gmail.com</p>
+        </div>
+      </a>
+      <a class="contact-card" href="https://github.com/Manita0z" target="_blank">
+        <div class="contact-ico">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </div>
+        <div>
+          <p class="contact-lbl">GitHub</p>
+          <p class="contact-val">github.com/Manita0z</p>
+        </div>
+      </a>
+      <a class="contact-card" href="https://linkedin.com" target="_blank">
+        <div class="contact-ico">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div>
+          <p class="contact-lbl">LinkedIn</p>
+          <p class="contact-val">Manita Joshi</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Designed &amp; built by Manita Joshi &nbsp;·&nbsp; 2026</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
